@@ -89,6 +89,10 @@ Before submitting any code changes, the AI agent MUST:
 4. Fix any violations of the "Forbidden Patterns" before presenting the result.
 5. Verify there is only one class per file (respecting the allowed exceptions).
 
+## Deployment & Environment Context
+
+- **Production Target**: This app is built for production deployment to physical devices (iOS, macOS, Android) and publication on the Apple App Store and Google Play Store. All implementations, configurations, entitlements, and provisioning must be 100% production-ready and fully compliant with store requirements.
+
 ## Document Maintenance
 
 - **File Length**: This `AGENTS.md` file must not exceed 200 lines. The line

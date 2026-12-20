@@ -174,5 +174,11 @@
   "contact_submit_button": "Send",
   "contact_success_message": "Message sent successfully!",
   "contact_error_message": "Failed to send message. Please try again.",
-  "version": "Version"
+  "version": "Version",
+  "widgetSearchHint": "Search art, clothes, toys...",
+  "widgetCart": "Cart",
+  "widgetFavourites": "Favourites",
+  "widgetCatalog": "Catalog",
+  "widgetContact": "Contact",
+  "widgetShopNow": "Shop Now"
 }

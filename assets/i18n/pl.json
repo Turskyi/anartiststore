@@ -174,5 +174,11 @@
   "contact_submit_button": "Wyślij",
   "contact_success_message": "Wiadomość została wysłana pomyślnie!",
   "contact_error_message": "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
-  "version": "Wersja"
+  "version": "Wersja",
+  "widgetSearchHint": "Szukaj sztuki, ubrań, zabawek...",
+  "widgetCart": "Koszyk",
+  "widgetFavourites": "Ulubione",
+  "widgetCatalog": "Katalog",
+  "widgetContact": "Kontakt",
+  "widgetShopNow": "Kup teraz"
 }

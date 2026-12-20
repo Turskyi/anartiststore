@@ -174,5 +174,11 @@
   "contact_submit_button": "Надіслати",
   "contact_success_message": "Повідомлення успішно надіслано!",
   "contact_error_message": "Не вдалося надіслати повідомлення. Будь ласка, спробуйте ще раз.",
-  "version": "Версія"
+  "version": "Версія",
+  "widgetSearchHint": "Пошук артів, одягу, іграшок...",
+  "widgetCart": "Кошик",
+  "widgetFavourites": "Обране",
+  "widgetCatalog": "Каталог",
+  "widgetContact": "Контакти",
+  "widgetShopNow": "Купити зараз"
 }

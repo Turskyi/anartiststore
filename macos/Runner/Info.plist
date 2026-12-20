@@ -43,5 +43,18 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>store.anartist.anartiststore</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>anartiststore</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>
