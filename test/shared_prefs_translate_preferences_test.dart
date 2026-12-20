@@ -63,16 +63,19 @@ void main() {
   });
 
   group('SharedPrefsTranslatePreferences preferences persistence', () {
-    test('should return saved locale preference when present in prefs', () async {
-      SharedPreferences.setMockInitialValues(<String, Object>{
-        'selected_locale': 'pl_PL',
-      });
-      final SharedPrefsTranslatePreferences preferences =
-          SharedPrefsTranslatePreferences();
+    test(
+      'should return saved locale preference when present in prefs',
+      () async {
+        SharedPreferences.setMockInitialValues(<String, Object>{
+          'selected_locale': 'pl_PL',
+        });
+        final SharedPrefsTranslatePreferences preferences =
+            SharedPrefsTranslatePreferences();
 
-      final Locale? locale = await preferences.getPreferredLocale();
-      expect(locale, const Locale('pl', 'PL'));
-    });
+        final Locale? locale = await preferences.getPreferredLocale();
+        expect(locale, const Locale('pl', 'PL'));
+      },
+    );
 
     test('should save preferred locale to shared preferences', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{});

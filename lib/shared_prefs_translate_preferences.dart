@@ -34,8 +34,10 @@ class SharedPrefsTranslatePreferences implements ITranslatePreferences {
       final String prefix = host.split('.').first.toLowerCase();
       if (prefix.length == 2) {
         for (final Language language in Language.values) {
-          final String langCode =
-              language.isoLanguageCode.split('_').first.toLowerCase();
+          final String langCode = language.isoLanguageCode
+              .split('_')
+              .first
+              .toLowerCase();
           if (prefix == langCode) {
             return _parseLocale(language.isoLanguageCode);
           } else {
@@ -60,4 +62,3 @@ class SharedPrefsTranslatePreferences implements ITranslatePreferences {
     }
   }
 }
-
