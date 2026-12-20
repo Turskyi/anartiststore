@@ -1,15 +1,26 @@
-import 'package:flutter/services.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+
+final Dio _imageDio = Dio();
 
 Future<Uint8List> loadImageBytes(
   String url, {
   required void Function(int cumulativeBytesLoaded, int? expectedTotalBytes)
   onProgress,
 }) async {
-  final ByteData data = await NetworkAssetBundle(Uri.parse(url)).load(url);
-  final Uint8List bytes = data.buffer.asUint8List(
-    data.offsetInBytes,
-    data.lengthInBytes,
+  final Response<List<int>> response = await _imageDio.get<List<int>>(
+    url,
+    options: Options(responseType: ResponseType.bytes),
+    onReceiveProgress: (int cumulativeBytesLoaded, int expectedTotalBytes) {
+      onProgress(
+        cumulativeBytesLoaded,
+        expectedTotalBytes > 0 ? expectedTotalBytes : null,
+      );
+    },
   );
-  onProgress(bytes.length, bytes.length);
-  return bytes;
+  final List<int>? responseBytes = response.data;
+  if (responseBytes == null || responseBytes.isEmpty) {
+    throw StateError('The image response was empty for $url.');
+  }
+  return Uint8List.fromList(responseBytes);
 }
