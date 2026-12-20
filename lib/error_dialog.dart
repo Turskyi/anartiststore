@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:anartiststore/res/values/constants.dart' as constants;
 import 'package:feedback/feedback.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -41,16 +41,17 @@ class ErrorDialog extends StatelessWidget {
         ),
         TextButton(
           child: Text(translate('provideFeedback')),
-          onPressed: () => PackageInfo.fromPlatform().then((
-            PackageInfo packageInfo,
-          ) {
+          onPressed: () async {
+            final PackageInfo packageInfo = await PackageInfo.fromPlatform();
             if (context.mounted) {
-              BetterFeedback.of(context).show(
-                (UserFeedback feedback) =>
-                    _sendFeedback(feedback: feedback, packageInfo: packageInfo),
-              );
+              BetterFeedback.of(context).show((UserFeedback feedback) {
+                return _sendFeedback(
+                  feedback: feedback,
+                  packageInfo: packageInfo,
+                );
+              });
             }
-          }),
+          },
         ),
       ],
     );
@@ -59,24 +60,23 @@ class ErrorDialog extends StatelessWidget {
   Future<void> _sendFeedback({
     required UserFeedback feedback,
     required PackageInfo packageInfo,
-  }) {
-    return _writeImageToStorage(feedback.screenshot).then((
-      String screenshotFilePath,
-    ) {
-      return FlutterEmailSender.send(
-        Email(
-          body:
-              '${feedback.text}\n\n${packageInfo.packageName}\n'
-              '${packageInfo.version}\n'
-              '${packageInfo.buildNumber}',
-          subject:
-              '${translate('appFeedback')}: '
-              '${packageInfo.appName}',
-          recipients: <String>[constants.techSupportEmail],
-          attachmentPaths: <String>[screenshotFilePath],
-        ),
-      );
-    });
+  }) async {
+    final String screenshotFilePath = await _writeImageToStorage(
+      feedback.screenshot,
+    );
+    await FlutterEmailSender.send(
+      Email(
+        body:
+            '${feedback.text}\n\n${packageInfo.packageName}\n'
+            '${packageInfo.version}\n'
+            '${packageInfo.buildNumber}',
+        subject:
+            '${translate('appFeedback')}: '
+            '${packageInfo.appName}',
+        recipients: <String>[constants.techSupportEmail],
+        attachmentPaths: <String>[screenshotFilePath],
+      ),
+    );
   }
 
   Future<String> _writeImageToStorage(Uint8List feedbackScreenshot) async {

@@ -49,6 +49,9 @@
   "appFeedback": "Поділитися враженнями",
   "noResultsFoundFor": "За запитом \"{query}\" не знайдено результатів.",
   "productNotFound": "Товар не знайдено",
+  "productCatalogLoadFailed": "Не вдалося завантажити товари. Перевірте підключення до інтернету та спробуйте ще раз.",
+  "refreshProducts": "Оновити товари",
+  "retry": "Повторити",
   "productAdded": "Товар додано в кошик!",
   "addToCart": "ДОДАТИ В КОШИК",
   "viewDetails": "Переглянути деталі",
@@ -170,5 +173,14 @@
   "contact_message_hint": "Ваше повідомлення",
   "contact_submit_button": "Надіслати",
   "contact_success_message": "Повідомлення успішно надіслано!",
-  "contact_error_message": "Не вдалося надіслати повідомлення. Будь ласка, спробуйте ще раз."
+  "contact_error_message": "Не вдалося надіслати повідомлення. Будь ласка, спробуйте ще раз.",
+  "version": "Версія",
+  "widgetSearchHint": "Пошук артів, одягу, іграшок...",
+  "widgetCart": "Кошик",
+  "widgetFavourites": "Обране",
+  "widgetCatalog": "Каталог",
+  "widgetContact": "Контакти",
+  "widgetShopNow": "Купити зараз",
+  "pinWidget": "Додати віджет на головний екран",
+  "pinWidgetSubtitle": "Додати віджет швидких дій на робочий стіл"
 }

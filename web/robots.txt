@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uk.anartist.turskyi.com/sitemap.xml

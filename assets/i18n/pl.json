@@ -49,6 +49,9 @@
   "appFeedback": "Opinia o aplikacji",
   "noResultsFoundFor": "Nie znaleziono wyników dla \"{query}\"",
   "productNotFound": "Produktu nie znaleziono",
+  "productCatalogLoadFailed": "Nie udało się wczytać produktów. Sprawdź połączenie z internetem i spróbuj ponownie.",
+  "refreshProducts": "Odśwież produkty",
+  "retry": "Spróbuj ponownie",
   "productAdded": "Produkt dodany do wybranych pozycji!",
   "addToCart": "DODAJ DO KOSZYKA",
   "viewDetails": "Zobacz szczegóły",
@@ -170,5 +173,14 @@
   "contact_message_hint": "Twoja wiadomość",
   "contact_submit_button": "Wyślij",
   "contact_success_message": "Wiadomość została wysłana pomyślnie!",
-  "contact_error_message": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
+  "contact_error_message": "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
+  "version": "Wersja",
+  "widgetSearchHint": "Szukaj sztuki, ubrań, zabawek...",
+  "widgetCart": "Koszyk",
+  "widgetFavourites": "Ulubione",
+  "widgetCatalog": "Katalog",
+  "widgetContact": "Kontakt",
+  "widgetShopNow": "Kup teraz",
+  "pinWidget": "Dodaj widżet do ekranu głównego",
+  "pinWidgetSubtitle": "Dodaj skróty do ekranu głównego"
 }

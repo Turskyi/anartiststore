@@ -31,6 +31,7 @@ import 'package:anartiststore/res/resources.dart';
 import 'package:anartiststore/res/values/constants.dart' as constants;
 import 'package:anartiststore/router/app_route.dart';
 import 'package:anartiststore/scrim.dart';
+import 'package:anartiststore/services/home_widget_service.dart';
 import 'package:anartiststore/settings/about_us_page.dart';
 import 'package:anartiststore/settings/contact_page.dart';
 import 'package:anartiststore/settings/cookie_policy_page.dart';
@@ -43,12 +44,14 @@ import 'package:anartiststore/ui/app_error_widget.dart';
 import 'package:anartiststore/ui/empty_favourites.dart';
 import 'package:anartiststore/ui/skeleton_product_grid_view.dart';
 import 'package:app_links/app_links.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:scoped_model/scoped_model.dart';
 
 import 'data/app_options.dart';
@@ -70,6 +73,7 @@ class _AnArtistStoreAppState extends State<AnArtistStoreApp>
 
   late AppLinks _appLinks;
   StreamSubscription<Uri>? _linkSubscription;
+  StreamSubscription<Uri?>? _widgetClickSubscription;
 
   /// [AnimationController] to coordinate both the opening/closing of backdrop
   /// and sliding of expanding bottom sheet.
@@ -89,6 +93,9 @@ class _AnArtistStoreAppState extends State<AnArtistStoreApp>
     registerForRestoration(expandingTabIndex, 'expanding_tab_index');
     _controller.value = _tabIndex.value;
     _expandingController.value = expandingTabIndex.value;
+
+    _model.value.removeListener(_onModelUpdated);
+    _model.value.addListener(_onModelUpdated);
   }
 
   @override
@@ -115,44 +122,115 @@ class _AnArtistStoreAppState extends State<AnArtistStoreApp>
     _initDeepLinks();
   }
 
+  void _onModelUpdated() {
+    if (_model.isRegistered) {
+      final BuildContext? context = _navigatorKey.currentContext;
+      if (context != null) {
+        final ProductsState state = context.read<ProductsBloc>().state;
+        _syncHomeWidget(_model.value, state);
+      }
+    }
+  }
+
+  void _syncHomeWidget(AppStateModel model, ProductsState state) {
+    HomeWidgetService.updateWidgetData(
+      cartCount: model.totalCartQuantity,
+      favouritesCount: state.favouriteIds.length,
+      storeName: "Anna's Store",
+      featuredProduct: state.products.firstOrNull,
+    );
+  }
+
   void _initDeepLinks() async {
+    await HomeWidgetService.initialize();
+
     _appLinks = AppLinks();
 
-    // Handle links when app is in background or terminated
     final Uri? initialUri = await _appLinks.getInitialLink();
     if (initialUri != null) {
       _handleDeepLink(initialUri);
+    } else {
+      final Uri? initialWidgetUri =
+          await HomeWidgetService.getInitiallyLaunchedUri();
+      if (initialWidgetUri != null) {
+        _handleDeepLink(initialWidgetUri);
+      }
     }
 
-    // Handle links when app is running
     _linkSubscription = _appLinks.uriLinkStream.listen((Uri uri) {
       _handleDeepLink(uri);
+    });
+
+    _widgetClickSubscription = HomeWidgetService.listenToWidgetClicks((
+      Uri? uri,
+    ) {
+      if (uri != null) {
+        _handleDeepLink(uri);
+      }
     });
   }
 
   void _handleDeepLink(Uri uri) {
-    if (uri.host == constants.domain &&
-        uri.pathSegments.length == 2 &&
-        uri.pathSegments.firstOrNull == constants.productsPath) {
-      final String productId = uri.pathSegments.lastOrNull ?? '';
-      _navigateToProductDetails(productId);
+    debugPrint('Received deep link: $uri');
+    final String scheme = uri.scheme;
+    final String host = uri.host;
+    final String path = uri.path;
+
+    if (scheme == 'anartiststore' || host == constants.domain) {
+      final String action = path.isNotEmpty ? path.replaceAll('/', '') : host;
+      if (action == 'cart') {
+        _expandingController.forward();
+      } else if (action == 'favourites') {
+        _navigatorKey.currentState?.popUntil(
+          (Route<Object?> route) => route.isFirst,
+        );
+        final BuildContext? currentContext = _navigatorKey.currentContext;
+        if (currentContext != null) {
+          currentContext.read<ProductsBloc>().add(
+            const ShowGroupEvent(Group.favourites),
+          );
+        }
+      } else if (action == 'contact') {
+        _navigatorKey.currentState?.pushNamed(AppRoute.contact.path);
+      } else if (action == 'products') {
+        _navigatorKey.currentState?.popUntil(
+          (Route<Object?> route) => route.isFirst,
+        );
+        final BuildContext? currentContext = _navigatorKey.currentContext;
+        if (currentContext != null) {
+          currentContext.read<ProductsBloc>().add(
+            const ShowGroupEvent(Group.all),
+          );
+        }
+      } else if (action == 'search') {
+        _navigatorKey.currentState?.popUntil(
+          (Route<Object?> route) => route.isFirst,
+        );
+        final BuildContext? currentContext = _navigatorKey.currentContext;
+        if (currentContext != null) {
+          currentContext.read<ProductsBloc>().add(
+            const ShowGroupEvent(Group.all),
+          );
+        }
+      } else if (uri.pathSegments.length == 2 &&
+          uri.pathSegments.firstOrNull == constants.productsPath) {
+        final String productId = uri.pathSegments.lastOrNull ?? '';
+        _navigateToProductDetails(productId);
+      }
     }
   }
 
   void _navigateToProductDetails(String productId) {
-    // We might need to wait for products to be loaded.
-    // AppStateModel already starts loading in constructor.
-    final Product? product = _model.value.getProductById(productId);
-    if (product != null) {
-      _navigatorKey.currentState?.pushNamed(
-        AppRoute.productDetails.path,
-        arguments: product,
-      );
-    } else {
-      // If products are not loaded yet, we can listen for the next update.
-      // But for simplicity, we assume they load quickly.
-      // In a real app, we'd queue this navigation or show a loader.
-      debugPrint('Product not found for deep link: $productId');
+    if (_model.isRegistered) {
+      final Product? product = _model.value.getProductById(productId);
+      if (product != null) {
+        _navigatorKey.currentState?.pushNamed(
+          AppRoute.productDetails.path,
+          arguments: product,
+        );
+      } else {
+        debugPrint('Product not found for deep link: $productId');
+      }
     }
   }
 
@@ -242,9 +320,40 @@ class _AnArtistStoreAppState extends State<AnArtistStoreApp>
                       builder: (BuildContext context, ProductsState state) {
                         Widget frontLayer;
                         if (state is ErrorState) {
-                          frontLayer = AppErrorWidget(
-                            errorMessage: state.errorMessage,
-                          );
+                          void retry() {
+                            context.read<ProductsBloc>().add(
+                              const LoadProductsEvent(),
+                            );
+                          }
+
+                          if (state.products.isNotEmpty) {
+                            frontLayer = Column(
+                              children: <Widget>[
+                                SizedBox(
+                                  height: 140,
+                                  child: AppErrorWidget(
+                                    errorMessage: translate(
+                                      'productCatalogLoadFailed',
+                                    ),
+                                    onRetry: retry,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: ProductGridView(
+                                    products: state.products,
+                                    preloadProducts: state.products,
+                                  ),
+                                ),
+                              ],
+                            );
+                          } else {
+                            frontLayer = AppErrorWidget(
+                              errorMessage: translate(
+                                'productCatalogLoadFailed',
+                              ),
+                              onRetry: retry,
+                            );
+                          }
                         } else if (state.isLoading && state.products.isEmpty) {
                           frontLayer = const SkeletonProductGridView();
                         } else if (state is FilteredProductsState) {
@@ -254,11 +363,13 @@ class _AnArtistStoreAppState extends State<AnArtistStoreApp>
                           } else {
                             frontLayer = ProductGridView(
                               products: state.filteredProducts,
+                              preloadProducts: state.products,
                             );
                           }
                         } else {
                           frontLayer = ProductGridView(
                             products: state.products,
+                            preloadProducts: state.products,
                           );
                         }
 
@@ -284,6 +395,7 @@ class _AnArtistStoreAppState extends State<AnArtistStoreApp>
                               ? state.filteredProducts
                               : state.products,
                         );
+                        _syncHomeWidget(_model.value, state);
                         return LayoutCache(
                           layouts: _layouts,
                           child: HomePage(backdrop: backdrop),
@@ -303,7 +415,11 @@ class _AnArtistStoreAppState extends State<AnArtistStoreApp>
 
   @override
   void dispose() {
+    if (_model.isRegistered) {
+      _model.value.removeListener(_onModelUpdated);
+    }
     _linkSubscription?.cancel();
+    _widgetClickSubscription?.cancel();
     _controller.dispose();
     _expandingController.dispose();
     _tabIndex.dispose();
@@ -361,6 +477,9 @@ CurrencyService get _currencyService {
 }
 
 class _RestorableAppStateModel extends RestorableListenable<AppStateModel> {
+  @override
+  bool get isRegistered => super.isRegistered;
+
   @override
   AppStateModel createDefaultValue() =>
       AppStateModel(

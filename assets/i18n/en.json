@@ -49,6 +49,9 @@
   "appFeedback": "App Feedback",
   "noResultsFoundFor": "No results were found for \"{query}\"",
   "productNotFound": "Product not found",
+  "productCatalogLoadFailed": "Products couldn't be loaded. Check your internet connection and try again.",
+  "refreshProducts": "Refresh products",
+  "retry": "Retry",
   "productAdded": "Product added to the selected items!",
   "addToCart": "ADD TO CART",
   "viewDetails": "View details",
@@ -170,5 +173,14 @@
   "contact_message_hint": "Your message",
   "contact_submit_button": "Send",
   "contact_success_message": "Message sent successfully!",
-  "contact_error_message": "Failed to send message. Please try again."
+  "contact_error_message": "Failed to send message. Please try again.",
+  "version": "Version",
+  "widgetSearchHint": "Search art, clothes, toys...",
+  "widgetCart": "Cart",
+  "widgetFavourites": "Favourites",
+  "widgetCatalog": "Catalog",
+  "widgetContact": "Contact",
+  "widgetShopNow": "Shop Now",
+  "pinWidget": "Pin Home Widget",
+  "pinWidgetSubtitle": "Add shortcut widget to your home screen"
 }

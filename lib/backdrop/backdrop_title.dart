@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BackdropTitle extends AnimatedWidget {
   const BackdropTitle({
@@ -19,9 +19,9 @@ class BackdropTitle extends AnimatedWidget {
     final Animation<double> animation = _listenable;
 
     return DefaultTextStyle(
-      style: Theme.of(context).textTheme.titleLarge!,
+      style: Theme.of(context).textTheme.titleLarge ?? const TextStyle(),
       softWrap: false,
-      overflow: TextOverflow.ellipsis,
+      overflow: TextOverflow.clip,
       child: Row(
         children: <Widget>[
           SizedBox(
@@ -54,46 +54,58 @@ class BackdropTitle extends AnimatedWidget {
           ),
           // Here, we do a custom cross fade between backTitle and frontTitle.
           // This makes a smooth animation between the two texts.
-          Stack(
-            children: <Widget>[
-              Opacity(
-                opacity: CurvedAnimation(
-                  parent: ReverseAnimation(animation),
-                  curve: const Interval(0.5, 1.0),
-                ).value,
-                child: FractionalTranslation(
-                  translation: Tween<Offset>(
-                    begin: Offset.zero,
-                    end: const Offset(0.5, 0.0),
-                  ).evaluate(animation),
-                  child: Semantics(
-                    label: 'hide categories menu',
-                    child: ExcludeSemantics(child: backTitle),
-                  ),
-                ),
-              ),
-              Opacity(
-                opacity: CurvedAnimation(
-                  parent: animation,
-                  curve: const Interval(0.5, 1.0),
-                ).value,
-                child: FractionalTranslation(
-                  translation: Tween<Offset>(
-                    begin: const Offset(-0.25, 0.0),
-                    end: Offset.zero,
-                  ).evaluate(animation),
-                  child: Semantics(
-                    label: 'show categories menu',
-                    child: ExcludeSemantics(
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 60.0),
-                        child: frontTitle,
+          Expanded(
+            child: Stack(
+              children: <Widget>[
+                Opacity(
+                  opacity: CurvedAnimation(
+                    parent: ReverseAnimation(animation),
+                    curve: const Interval(0.5, 1.0),
+                  ).value,
+                  child: FractionalTranslation(
+                    translation: Tween<Offset>(
+                      begin: Offset.zero,
+                      end: const Offset(0.5, 0.0),
+                    ).evaluate(animation),
+                    child: Semantics(
+                      label: 'hide categories menu',
+                      child: ExcludeSemantics(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: backTitle,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+                Opacity(
+                  opacity: CurvedAnimation(
+                    parent: animation,
+                    curve: const Interval(0.5, 1.0),
+                  ).value,
+                  child: FractionalTranslation(
+                    translation: Tween<Offset>(
+                      begin: const Offset(-0.25, 0.0),
+                      end: Offset.zero,
+                    ).evaluate(animation),
+                    child: Semantics(
+                      label: 'show categories menu',
+                      child: ExcludeSemantics(
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 52.0),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: frontTitle,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

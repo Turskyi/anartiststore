@@ -1,6 +1,7 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     id("dev.flutter.flutter-gradle-plugin")
     id("com.google.gms.google-services")
     id('com.google.firebase.crashlytics')
@@ -14,45 +15,62 @@ if (localPropertiesFile.exists()) {
     }
 }
 
-def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+def flutterVersionCode = localProperties.getProperty(
+        'flutter.versionCode',
+)
 if (flutterVersionCode == null) {
     flutterVersionCode = '1'
 }
 
-def flutterVersionName = localProperties.getProperty('flutter.versionName')
+def flutterVersionName = localProperties.getProperty(
+        'flutter.versionName',
+)
 if (flutterVersionName == null) {
-    flutterVersionName = '0.0.1'
+    flutterVersionName = '1.0.1'
 }
 
 def keyProperties = new Properties()
 def keyPropertiesFile = rootProject.file('key.properties')
 if (keyPropertiesFile.exists()) {
-    keyPropertiesFile.withReader('UTF-8') { reader -> //noinspection GroovyAssignabilityCheck
+    keyPropertiesFile.withReader('UTF-8') { reader ->
         keyProperties.load(reader)
     }
 }
 
-def SIGNING_KEY_DEBUG_PATH = keyProperties.getProperty('SIGNING_KEY_DEBUG_PATH')
-def SIGNING_KEY_DEBUG_PASSWORD = keyProperties.getProperty('SIGNING_KEY_DEBUG_PASSWORD')
-def SIGNING_KEY_DEBUG_KEY = keyProperties.getProperty('SIGNING_KEY_DEBUG_KEY')
-def SIGNING_KEY_DEBUG_KEY_PASSWORD = keyProperties.getProperty('SIGNING_KEY_DEBUG_KEY_PASSWORD')
-def SIGNING_KEY_RELEASE_PATH = keyProperties.getProperty('SIGNING_KEY_RELEASE_PATH')
-def SIGNING_KEY_RELEASE_PASSWORD = keyProperties.getProperty('SIGNING_KEY_RELEASE_PASSWORD')
-def SIGNING_KEY_RELEASE_KEY = keyProperties.getProperty('SIGNING_KEY_RELEASE_KEY')
-def SIGNING_KEY_RELEASE_KEY_PASSWORD = keyProperties.getProperty('SIGNING_KEY_RELEASE_KEY_PASSWORD')
+def SIGNING_KEY_DEBUG_PATH = keyProperties.getProperty(
+        'SIGNING_KEY_DEBUG_PATH',
+)
+def SIGNING_KEY_DEBUG_PASSWORD = keyProperties.getProperty(
+        'SIGNING_KEY_DEBUG_PASSWORD',
+)
+def SIGNING_KEY_DEBUG_KEY = keyProperties.getProperty(
+        'SIGNING_KEY_DEBUG_KEY',
+)
+def SIGNING_KEY_DEBUG_KEY_PASSWORD = keyProperties.getProperty(
+        'SIGNING_KEY_DEBUG_KEY_PASSWORD',
+)
+def SIGNING_KEY_RELEASE_PATH = keyProperties.getProperty(
+        'SIGNING_KEY_RELEASE_PATH',
+)
+def SIGNING_KEY_RELEASE_PASSWORD = keyProperties.getProperty(
+        'SIGNING_KEY_RELEASE_PASSWORD',
+)
+def SIGNING_KEY_RELEASE_KEY = keyProperties.getProperty(
+        'SIGNING_KEY_RELEASE_KEY',
+)
+def SIGNING_KEY_RELEASE_KEY_PASSWORD = keyProperties.getProperty(
+        'SIGNING_KEY_RELEASE_KEY_PASSWORD',
+)
 
 android {
     namespace "store.anartist.anartiststore"
+    //noinspection GrDeprecatedAPIUsage
     compileSdk 37
     ndkVersion flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = '1.8'
     }
 
     sourceSets {
@@ -62,7 +80,8 @@ android {
     defaultConfig {
         applicationId "store.anartist.anartiststore"
         // You can update the following values to match your application needs.
-        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
+        // For more information, see:
+        // https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion 37
         versionCode flutterVersionCode.toInteger()
@@ -112,7 +131,9 @@ android {
     buildTypes {
         release {
             minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
+            proguardFiles getDefaultProguardFile(
+                    'proguard-android-optimize.txt',
+            ),
                     'proguard-rules.pro'
             signingConfig signingConfigs.production
         }
@@ -126,12 +147,18 @@ android {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_1_8
+    }
+}
+
 flutter {
     source '../..'
 }
 
 dependencies {
-    implementation(platform("com.google.firebase:firebase-bom:34.18.0"))
-    implementation 'com.google.firebase:firebase-analytics:23.2.0'
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+    implementation 'com.google.firebase:firebase-analytics:24.0.0'
     implementation("com.google.firebase:firebase-crashlytics")
 }

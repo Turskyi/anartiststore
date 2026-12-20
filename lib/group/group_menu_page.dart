@@ -7,14 +7,15 @@ import 'package:anartiststore/enums/language.dart';
 import 'package:anartiststore/group/currency_selector_sheet.dart';
 import 'package:anartiststore/group/language_selector_sheet.dart';
 import 'package:anartiststore/group/menu_tile.dart';
+import 'package:anartiststore/group/pin_widget_tile.dart';
 import 'package:anartiststore/group/theme_selector_sheet.dart';
 import 'package:anartiststore/model/app_state_model.dart';
 import 'package:anartiststore/res/values/constants.dart' as constants;
 import 'package:anartiststore/router/app_route.dart';
 import 'package:feedback/feedback.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:flutter_translate/flutter_translate.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:scoped_model/scoped_model.dart';
@@ -80,6 +81,7 @@ class GroupMenuPage extends StatelessWidget {
                 icon: Icons.brightness_6,
                 onTap: () => _showThemeSelector(context),
               ),
+              const PinWidgetTile(),
               const Divider(height: 32),
               _MenuHeader(title: translate('info')),
               MenuTile(
@@ -127,23 +129,24 @@ class GroupMenuPage extends StatelessWidget {
     );
   }
 
-  Future<void> _onReportPressed(BuildContext context) =>
-      PackageInfo.fromPlatform().then((PackageInfo packageInfo) {
-        if (context.mounted) {
-          BetterFeedback.of(context).show(
-            (UserFeedback feedback) =>
-                _sendFeedback(feedback: feedback, packageInfo: packageInfo),
-          );
-        }
-      });
+  Future<void> _onReportPressed(BuildContext context) async {
+    final PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    if (context.mounted) {
+      BetterFeedback.of(context).show(
+        (UserFeedback feedback) =>
+            _sendFeedback(feedback: feedback, packageInfo: packageInfo),
+      );
+    }
+  }
 
   Future<void> _sendFeedback({
     required UserFeedback feedback,
     required PackageInfo packageInfo,
-  }) => _writeImageToStorage(feedback.screenshot).then((
-    String screenshotFilePath,
-  ) {
-    return FlutterEmailSender.send(
+  }) async {
+    final String screenshotFilePath = await _writeImageToStorage(
+      feedback.screenshot,
+    );
+    await FlutterEmailSender.send(
       Email(
         body:
             '${feedback.text}\n\nApp id: ${packageInfo.packageName}\n'
@@ -156,7 +159,7 @@ class GroupMenuPage extends StatelessWidget {
         attachmentPaths: <String>[screenshotFilePath],
       ),
     );
-  });
+  }
 
   Future<String> _writeImageToStorage(Uint8List feedbackScreenshot) async {
     final Directory output = await getTemporaryDirectory();
