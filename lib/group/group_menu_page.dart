@@ -7,6 +7,7 @@ import 'package:anartiststore/enums/language.dart';
 import 'package:anartiststore/group/currency_selector_sheet.dart';
 import 'package:anartiststore/group/language_selector_sheet.dart';
 import 'package:anartiststore/group/menu_tile.dart';
+import 'package:anartiststore/group/pin_widget_tile.dart';
 import 'package:anartiststore/group/theme_selector_sheet.dart';
 import 'package:anartiststore/model/app_state_model.dart';
 import 'package:anartiststore/res/values/constants.dart' as constants;
@@ -80,6 +81,7 @@ class GroupMenuPage extends StatelessWidget {
                 icon: Icons.brightness_6,
                 onTap: () => _showThemeSelector(context),
               ),
+              const PinWidgetTile(),
               const Divider(height: 32),
               _MenuHeader(title: translate('info')),
               MenuTile(

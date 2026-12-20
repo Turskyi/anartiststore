@@ -105,17 +105,17 @@
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		9761AA0BC4E26424613FEB08 /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0000003294A63A400263BE5 /* AnArtistStoreWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AnArtistStoreWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0000004294A63A400263BE5 /* AnArtistStoreWidgetMacOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnArtistStoreWidgetMacOS.swift; sourceTree = "<group>"; };
+		B0000005294A63A400263BE5 /* AnArtistStoreWidgetMacOSBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnArtistStoreWidgetMacOSBundle.swift; sourceTree = "<group>"; };
+		B0000006294A63A400263BE5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B0000007294A63A400263BE5 /* AnArtistStoreWidgetMacOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AnArtistStoreWidgetMacOS.entitlements; sourceTree = "<group>"; };
 		C5998541A955631165E05CC2 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		D04CF3C34F67531DE91B090F /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
 		D6158EA3DB5FBC23B14FB60C /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		DB51BC8F71A1FD6D3DA78A21 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E0081D0C1DC8AA003FE7BEC1 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		E58C8E2C9C7EE95DF6FFFD62 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
-		B0000003294A63A400263BE5 /* AnArtistStoreWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AnArtistStoreWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		B0000004294A63A400263BE5 /* AnArtistStoreWidgetMacOS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnArtistStoreWidgetMacOS.swift; sourceTree = "<group>"; };
-		B0000005294A63A400263BE5 /* AnArtistStoreWidgetMacOSBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnArtistStoreWidgetMacOSBundle.swift; sourceTree = "<group>"; };
-		B0000006294A63A400263BE5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		B0000007294A63A400263BE5 /* AnArtistStoreWidgetMacOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AnArtistStoreWidgetMacOS.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -181,17 +181,6 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		B0000008294A63A400263BE5 /* AnArtistStoreWidgetMacOS */ = {
-			isa = PBXGroup;
-			children = (
-				B0000004294A63A400263BE5 /* AnArtistStoreWidgetMacOS.swift */,
-				B0000005294A63A400263BE5 /* AnArtistStoreWidgetMacOSBundle.swift */,
-				B0000006294A63A400263BE5 /* Info.plist */,
-				B0000007294A63A400263BE5 /* AnArtistStoreWidgetMacOS.entitlements */,
-			);
-			path = AnArtistStoreWidgetMacOS;
-			sourceTree = "<group>";
-		};
 		33CC11242044D66E0003C045 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -239,6 +228,17 @@
 				D04CF3C34F67531DE91B090F /* Pods-RunnerTests.profile.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		B0000008294A63A400263BE5 /* AnArtistStoreWidgetMacOS */ = {
+			isa = PBXGroup;
+			children = (
+				B0000004294A63A400263BE5 /* AnArtistStoreWidgetMacOS.swift */,
+				B0000005294A63A400263BE5 /* AnArtistStoreWidgetMacOSBundle.swift */,
+				B0000006294A63A400263BE5 /* Info.plist */,
+				B0000007294A63A400263BE5 /* AnArtistStoreWidgetMacOS.entitlements */,
+			);
+			path = AnArtistStoreWidgetMacOS;
 			sourceTree = "<group>";
 		};
 		D73912EC22F37F3D000D13A0 /* Frameworks */ = {
@@ -303,8 +303,6 @@
 			buildConfigurationList = B000000D294A63A400263BE5 /* Build configuration list for PBXNativeTarget "AnArtistStoreWidgetExtension" */;
 			buildPhases = (
 				B000000A294A63A400263BE5 /* Sources */,
-				B000000B294A63A400263BE5 /* Frameworks */,
-				B000000C294A63A400263BE5 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -391,26 +389,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXSourcesBuildPhase section */
-		B000000A294A63A400263BE5 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				B0000001294A63A400263BE5 /* AnArtistStoreWidgetMacOS.swift in Sources */,
-				B0000002294A63A400263BE5 /* AnArtistStoreWidgetMacOSBundle.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		B0000012294A63A400263BE5 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = B0000009294A63A400263BE5 /* AnArtistStoreWidgetExtension */;
-			targetProxy = B0000011294A63A400263BE5 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin PBXShellScriptBuildPhase section */
 		0C6D9D271658A3287FEC2BA3 /* [CP] Check Pods Manifest.lock */ = {
@@ -516,6 +494,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B000000A294A63A400263BE5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0000001294A63A400263BE5 /* AnArtistStoreWidgetMacOS.swift in Sources */,
+				B0000002294A63A400263BE5 /* AnArtistStoreWidgetMacOSBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -528,6 +515,11 @@
 			isa = PBXTargetDependency;
 			target = 33CC111A2044C6BA0003C045 /* Flutter Assemble */;
 			targetProxy = 33CC111F2044C79F0003C045 /* PBXContainerItemProxy */;
+		};
+		B0000012294A63A400263BE5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0000009294A63A400263BE5 /* AnArtistStoreWidgetExtension */;
+			targetProxy = B0000011294A63A400263BE5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -862,6 +854,7 @@
 				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = 26QZ8BPZFL;
 				INFOPLIST_FILE = AnArtistStoreWidgetMacOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AnArtist Store";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -886,6 +879,7 @@
 				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = 26QZ8BPZFL;
 				INFOPLIST_FILE = AnArtistStoreWidgetMacOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AnArtist Store";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -910,6 +904,7 @@
 				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = 26QZ8BPZFL;
 				INFOPLIST_FILE = AnArtistStoreWidgetMacOS/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AnArtist Store";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -927,16 +922,6 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		B000000D294A63A400263BE5 /* Build configuration list for PBXNativeTarget "AnArtistStoreWidgetExtension" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				B000000E294A63A400263BE5 /* Debug */,
-				B000000F294A63A400263BE5 /* Release */,
-				B0000010294A63A400263BE5 /* Profile */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		331C80DE294CF71000263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -973,6 +958,16 @@
 				33CC111C2044C6BA0003C045 /* Debug */,
 				33CC111D2044C6BA0003C045 /* Release */,
 				338D0CEB231458BD00FA5F75 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B000000D294A63A400263BE5 /* Build configuration list for PBXNativeTarget "AnArtistStoreWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B000000E294A63A400263BE5 /* Debug */,
+				B000000F294A63A400263BE5 /* Release */,
+				B0000010294A63A400263BE5 /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

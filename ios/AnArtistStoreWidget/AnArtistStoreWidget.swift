@@ -85,45 +85,50 @@ struct SmallWidgetView: View {
     var entry: Provider.Entry
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Image(systemName: "paintpalette.fill")
-                    .foregroundColor(.purple)
-                Text("Anna's Store")
-                    .font(.caption)
-                    .fontWeight(.bold)
-                Spacer()
-                if entry.cartCount > 0 {
-                    Text("\(entry.cartCount)")
-                        .font(.caption2)
-                        .fontWeight(.bold)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Color.red)
-                        .foregroundColor(.white)
-                        .clipShape(Capsule())
-                }
-            }
-            Spacer()
-            Text("Handmade Art & Apparel")
-                .font(.footnote)
-                .fontWeight(.medium)
-                .foregroundColor(.secondary)
+        Link(destination: URL(string: "anartiststore://products")!) {
+            ZStack(alignment: .topTrailing) {
+                VStack(spacing: 8) {
+                    Spacer(minLength: 0)
 
-            HStack {
-                Link(destination: URL(string: "anartiststore://products")!) {
+                    Image(systemName: "paintpalette.fill")
+                        .font(.system(size: 34, weight: .bold))
+                        .foregroundColor(.purple)
+
+                    Text("Anna's Store")
+                        .font(.subheadline)
+                        .fontWeight(.bold)
+                        .foregroundColor(.primary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+
+                    Spacer(minLength: 0)
+
                     Text("Shop Now")
-                        .font(.caption)
-                        .fontWeight(.semibold)
-                        .padding(.vertical, 6)
-                        .padding(.horizontal, 12)
-                        .background(Color.purple)
+                        .font(.footnote)
+                        .fontWeight(.bold)
                         .foregroundColor(.white)
-                        .cornerRadius(8)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity)
+                        .background(Color.purple)
+                        .cornerRadius(10)
+                }
+
+                if entry.cartCount > 0 {
+                    HStack(spacing: 2) {
+                        Image(systemName: "cart.fill")
+                            .font(.system(size: 8))
+                        Text("\(entry.cartCount)")
+                            .font(.system(size: 10, weight: .bold))
+                    }
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 3)
+                    .background(Color.red)
+                    .clipShape(Capsule())
                 }
             }
+            .padding(12)
         }
-        .padding()
         .widgetContainerBackground(Color(uiColor: .systemGroupedBackground))
     }
 }

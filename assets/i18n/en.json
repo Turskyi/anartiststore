@@ -180,5 +180,7 @@
   "widgetFavourites": "Favourites",
   "widgetCatalog": "Catalog",
   "widgetContact": "Contact",
-  "widgetShopNow": "Shop Now"
+  "widgetShopNow": "Shop Now",
+  "pinWidget": "Pin Home Widget",
+  "pinWidgetSubtitle": "Add shortcut widget to your home screen"
 }

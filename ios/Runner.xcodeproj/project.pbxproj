@@ -173,17 +173,6 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		A0000008294A63A400263BE5 /* AnArtistStoreWidget */ = {
-			isa = PBXGroup;
-			children = (
-				A0000004294A63A400263BE5 /* AnArtistStoreWidget.swift */,
-				A0000005294A63A400263BE5 /* AnArtistStoreWidgetBundle.swift */,
-				A0000006294A63A400263BE5 /* Info.plist */,
-				A0000007294A63A400263BE5 /* AnArtistStoreWidget.entitlements */,
-			);
-			path = AnArtistStoreWidget;
-			sourceTree = "<group>";
-		};
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
@@ -198,6 +187,17 @@
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 			);
 			path = Runner;
+			sourceTree = "<group>";
+		};
+		A0000008294A63A400263BE5 /* AnArtistStoreWidget */ = {
+			isa = PBXGroup;
+			children = (
+				A0000004294A63A400263BE5 /* AnArtistStoreWidget.swift */,
+				A0000005294A63A400263BE5 /* AnArtistStoreWidgetBundle.swift */,
+				A0000006294A63A400263BE5 /* Info.plist */,
+				A0000007294A63A400263BE5 /* AnArtistStoreWidget.entitlements */,
+			);
+			path = AnArtistStoreWidget;
 			sourceTree = "<group>";
 		};
 		E96DE9620EEC2B92EAB16393 /* Frameworks */ = {
@@ -262,8 +262,6 @@
 			buildConfigurationList = A000000D294A63A400263BE5 /* Build configuration list for PBXNativeTarget "AnArtistStoreWidgetExtension" */;
 			buildPhases = (
 				A000000A294A63A400263BE5 /* Sources */,
-				A000000B294A63A400263BE5 /* Frameworks */,
-				A000000C294A63A400263BE5 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -340,26 +338,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXSourcesBuildPhase section */
-		A000000A294A63A400263BE5 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				A0000001294A63A400263BE5 /* AnArtistStoreWidget.swift in Sources */,
-				A0000002294A63A400263BE5 /* AnArtistStoreWidgetBundle.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXSourcesBuildPhase section */
-
-/* Begin PBXTargetDependency section */
-		A0000012294A63A400263BE5 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = A0000009294A63A400263BE5 /* AnArtistStoreWidgetExtension */;
-			targetProxy = A0000011294A63A400263BE5 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin PBXShellScriptBuildPhase section */
 		27CC0FB91C7FBC6070C57278 /* [CP] Check Pods Manifest.lock */ = {
@@ -457,6 +435,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A000000A294A63A400263BE5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0000001294A63A400263BE5 /* AnArtistStoreWidget.swift in Sources */,
+				A0000002294A63A400263BE5 /* AnArtistStoreWidgetBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -464,6 +451,11 @@
 			isa = PBXTargetDependency;
 			target = 97C146ED1CF9000F007C117D /* Runner */;
 			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
+		};
+		A0000012294A63A400263BE5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A0000009294A63A400263BE5 /* AnArtistStoreWidgetExtension */;
+			targetProxy = A0000011294A63A400263BE5 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -550,6 +542,7 @@
 				DEVELOPMENT_TEAM = 26QZ8BPZFL;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AnArtist Store";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -736,6 +729,7 @@
 				DEVELOPMENT_TEAM = 26QZ8BPZFL;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AnArtist Store";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -762,6 +756,7 @@
 				DEVELOPMENT_TEAM = 26QZ8BPZFL;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = Runner/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AnArtist Store";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -787,6 +782,7 @@
 				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = 26QZ8BPZFL;
 				INFOPLIST_FILE = AnArtistStoreWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AnArtist Store";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -812,6 +808,7 @@
 				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = 26QZ8BPZFL;
 				INFOPLIST_FILE = AnArtistStoreWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AnArtist Store";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -837,6 +834,7 @@
 				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = 26QZ8BPZFL;
 				INFOPLIST_FILE = AnArtistStoreWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "AnArtist Store";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -854,16 +852,6 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A000000D294A63A400263BE5 /* Build configuration list for PBXNativeTarget "AnArtistStoreWidgetExtension" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A000000E294A63A400263BE5 /* Debug */,
-				A000000F294A63A400263BE5 /* Release */,
-				A0000010294A63A400263BE5 /* Profile */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		331C8087294A63A400263BE5 /* Build configuration list for PBXNativeTarget "RunnerTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -890,6 +878,16 @@
 				97C147061CF9000F007C117D /* Debug */,
 				97C147071CF9000F007C117D /* Release */,
 				249021D4217E4FDB00AE95B9 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A000000D294A63A400263BE5 /* Build configuration list for PBXNativeTarget "AnArtistStoreWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A000000E294A63A400263BE5 /* Debug */,
+				A000000F294A63A400263BE5 /* Release */,
+				A0000010294A63A400263BE5 /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

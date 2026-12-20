@@ -180,5 +180,7 @@
   "widgetFavourites": "Ulubione",
   "widgetCatalog": "Katalog",
   "widgetContact": "Kontakt",
-  "widgetShopNow": "Kup teraz"
+  "widgetShopNow": "Kup teraz",
+  "pinWidget": "Dodaj widżet do ekranu głównego",
+  "pinWidgetSubtitle": "Dodaj skróty do ekranu głównego"
 }

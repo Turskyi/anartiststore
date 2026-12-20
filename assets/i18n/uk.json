@@ -180,5 +180,7 @@
   "widgetFavourites": "Обране",
   "widgetCatalog": "Каталог",
   "widgetContact": "Контакти",
-  "widgetShopNow": "Купити зараз"
+  "widgetShopNow": "Купити зараз",
+  "pinWidget": "Додати віджет на головний екран",
+  "pinWidgetSubtitle": "Додати віджет швидких дій на робочий стіл"
 }

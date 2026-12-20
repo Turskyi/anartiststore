@@ -78,4 +78,22 @@ class HomeWidgetService {
       },
     );
   }
+
+  static Future<bool> isPinWidgetSupported() async {
+    try {
+      final bool? isSupported = await HomeWidget.isRequestPinWidgetSupported();
+      return isSupported ?? false;
+    } catch (error) {
+      debugPrint('Error checking pin widget support: $error');
+      return false;
+    }
+  }
+
+  static Future<void> requestPinWidget() async {
+    try {
+      await HomeWidget.requestPinWidget(androidName: androidWidgetName);
+    } catch (error) {
+      debugPrint('Error requesting pin widget: $error');
+    }
+  }
 }

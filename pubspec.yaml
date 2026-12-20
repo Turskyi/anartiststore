@@ -48,13 +48,15 @@ dependencies:
   flutter_email_sender: ^11.2.0
   flutter_localizations:
     sdk: flutter
-  flutter_web_plugins:
-    sdk: flutter
 
   flutter_translate:
     git:
       url: https://github.com/Javernaver/flutter_translate.git
       ref: master
+
+  flutter_web_plugins:
+    sdk: flutter
+
   google_fonts: ^9.0.0
   home_widget: ^0.11.0
   intl: ^0.20.3
