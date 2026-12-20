@@ -48,19 +48,68 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png"/>
 
-    <title>Anna's Artistic Store — Авторські картини та арт</title>
+    <title>Anna's Artistic Store</title>
     <link rel="manifest" href="manifest.json">
 
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "OnlineStore",
-      "name": "Anna's Artistic Store",
-      "url": "https://uk.anartist.turskyi.com/",
-      "description": "Магазин авторських робіт ручної роботи художниці Анни Турської. Унікальні картини акрилом, полотна, малюнки та арт-вироби.",
-      "image": "https://uk.anartist.turskyi.com/icons/Icon-512.png"
-    }
+    <!-- Dynamic Multi-language SEO & Metadata Script -->
+    <script>
+      (function() {
+        var hostname = window.location.hostname;
+        var lang = 'en';
+        var locale = 'en_US';
+        var title = "Anna's Artistic Store — Handmade Art and Paintings";
+        var description = "Discover unique handmade art and paintings that spark imagination. Original artwork and canvas paintings for sale.";
+        var keywords = "handmade art, original paintings, art for sale, acrylic painting, canvas art, fine art";
+
+        if (hostname.startsWith('uk.')) {
+          lang = 'uk';
+          locale = 'uk_UA';
+          title = "Anna's Artistic Store — Картини та Авторський Арт";
+          description = "Магазин авторських робіт ручної роботи художниці Анни Турської. Унікальні картини акрилом, полотна та малюнки.";
+          keywords = "картини, живопис, ручна робота, арт, авторські картини, малюнки, картини на полотні, художня галерея";
+        } else if (hostname.startsWith('pl.')) {
+          lang = 'pl';
+          locale = 'pl_PL';
+          title = "Anna's Artistic Store — Obrazy i Autorska Sztuka";
+          description = "Sklep z ręcznie robionymi dziełami sztuki autorstwa artystki Anny Turskiej. Unikalne obrazy akrylowe i płótna.";
+          keywords = "obrazy, malarstwo, rękodzieło, sztuka, autorskie obrazy, galeria sztuki, Anna Turska";
+        }
+
+        document.documentElement.lang = lang;
+        document.title = title;
+
+        var currentUrl = window.location.protocol + '//' + hostname + window.location.pathname;
+
+        var descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.content = description;
+
+        var kwMeta = document.querySelector('meta[name="keywords"]');
+        if (kwMeta) kwMeta.content = keywords;
+
+        var canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) canonical.href = currentUrl;
+
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.content = currentUrl;
+
+        var ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.content = title;
+
+        var ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.content = description;
+
+        var ogLocale = document.querySelector('meta[property="og:locale"]');
+        if (ogLocale) ogLocale.content = locale;
+
+        var twUrl = document.querySelector('meta[name="twitter:url"]');
+        if (twUrl) twUrl.content = currentUrl;
+
+        var twTitle = document.querySelector('meta[name="twitter:title"]');
+        if (twTitle) twTitle.content = title;
+
+        var twDesc = document.querySelector('meta[name="twitter:description"]');
+        if (twDesc) twDesc.content = description;
+      })();
     </script>
 
     <script>
