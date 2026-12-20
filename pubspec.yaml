@@ -48,6 +48,8 @@ dependencies:
   flutter_email_sender: ^11.2.0
   flutter_localizations:
     sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
 
   flutter_translate:
     git:

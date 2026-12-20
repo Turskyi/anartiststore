@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 
 <head>
     <!-- Google tag (gtag.js) -->
@@ -11,25 +11,33 @@
 
       gtag('config', 'G-2ECQCLSS2E');
     </script>
-    <!--
-      If you are serving your web app in a path other than the root, change the
-      href value below to reflect the base path you are serving from.
-
-      The path provided below has to start and end with a slash "/" in order for
-      it to work correctly.
-
-      For more details:
-      * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-      This is a placeholder for base href that will be replaced by the value of
-      the `--base-href` argument provided to `flutter build`.
-    -->
     <base href="$FLUTTER_BASE_HREF">
 
     <meta charset="UTF-8">
     <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta name="description"
-          content="An Artist Art is an e-commerce project dedicated to showcasing unique and handmade creations by talented artist Anna. From stylish clothes to whimsical soft toys, each piece is crafted with care and passion.">
+          content="Anna's Artistic Store — Магазин авторських робіт ручної роботи художниці Анни Турської. Унікальні картини акрилом, полотна, малюнки та арт-вироби.">
+    <meta content="картини, живопис, ручна робота, арт, авторські картини, малюнки, картини на полотні, художня галерея, Anna's Artistic Store, Анна Турська"
+          name="keywords">
+    <meta content="Anna Turska" name="author">
+
+    <!-- Canonical URL -->
+    <link href="https://uk.anartist.turskyi.com/" rel="canonical">
+
+    <!-- Open Graph / Facebook -->
+    <meta content="website" property="og:type">
+    <meta content="https://uk.anartist.turskyi.com/" property="og:url">
+    <meta content="Anna's Artistic Store — Картини та Авторський Арт" property="og:title">
+    <meta content="Унікальні картини ручної роботи та авторський арт від художниці Анни Турської." property="og:description">
+    <meta content="Anna's Artistic Store" property="og:site_name">
+    <meta content="uk_UA" property="og:locale">
+
+    <!-- Twitter -->
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="https://uk.anartist.turskyi.com/" name="twitter:url">
+    <meta content="Anna's Artistic Store — Картини та Авторський Арт" name="twitter:title">
+    <meta content="Унікальні картини ручної роботи та авторський арт від художниці Анни Турської." name="twitter:description">
 
     <!-- iOS meta tags & icons -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,8 +48,20 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png"/>
 
-    <title>anartiststore</title>
+    <title>Anna's Artistic Store — Авторські картини та арт</title>
     <link rel="manifest" href="manifest.json">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "OnlineStore",
+      "name": "Anna's Artistic Store",
+      "url": "https://uk.anartist.turskyi.com/",
+      "description": "Магазин авторських робіт ручної роботи художниці Анни Турської. Унікальні картини акрилом, полотна, малюнки та арт-вироби.",
+      "image": "https://uk.anartist.turskyi.com/icons/Icon-512.png"
+    }
+    </script>
 
     <script>
         // The value below is injected by flutter build, do not touch.
