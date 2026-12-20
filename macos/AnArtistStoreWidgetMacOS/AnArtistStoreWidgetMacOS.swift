@@ -151,7 +151,7 @@ struct MediumWidgetView: View {
             // Search Bar Link
             Link(destination: URL(string: "anartiststore://search")!) {
                 HStack {
-                    Text("Search art, clothes, toys...")
+                    Text("Search art, paintings...")
                         .font(.footnote)
                         .foregroundColor(.secondary)
                     Spacer()

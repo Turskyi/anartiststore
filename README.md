@@ -13,8 +13,8 @@
 
 **Anna\'s Artistic Store** is an e-commerce Flutter project dedicated to
 showcasing unique
-and handmade creations by talented artist Anna. From stylish clothes to
-whimsical soft toys, each piece is crafted with care and passion.
+and handmade creations by talented artist Anna. Each original artwork and
+painting is crafted with care and passion.
 
 ## Web Versions
 

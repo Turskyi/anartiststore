@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cart">Cart</string>
+    <string name="catalog">Catalog</string>
+    <string name="contact">Contact</string>
+    <string name="favorites">Favorites</string>
+    <string name="search_art_paintings">Search art, paintings…</string>
+    <string name="search">Search</string>
+    <string name="view_details">View Details</string>
+    <string name="view">View</string>
+    <string name="anna_s_store_shop_handmade_art">ANNA\'S STORE | SHOP HANDMADE ART</string>
+    <string name="featured_item">FEATURED ITEM</string>
+    <string name="handmade_artwork">Handmade Artwork</string>
+    <string name="_0">0</string>
+    <string name="zero">0</string>
+</resources>

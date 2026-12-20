@@ -42,14 +42,14 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Search art, clothes, toys..."
+            android:text="@string/search_art_paintings"
             android:textColor="#8E8E93"
             android:textSize="12sp" />
 
         <ImageView
             android:layout_width="16dp"
             android:layout_height="16dp"
-            android:contentDescription="Search"
+            android:contentDescription="@string/search"
             android:src="@drawable/ic_widget_search" />
     </LinearLayout>
 
@@ -77,14 +77,14 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:contentDescription="Catalog"
+                android:contentDescription="@string/catalog"
                 android:src="@drawable/ic_widget_catalog" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Catalog"
+                android:text="@string/catalog"
                 android:textColor="#FFFFFF"
                 android:textSize="10sp" />
         </LinearLayout>
@@ -111,14 +111,14 @@
                 <ImageView
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:contentDescription="Cart"
+                    android:contentDescription="@string/cart"
                     android:src="@drawable/ic_widget_cart" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Cart"
+                    android:text="@string/cart"
                     android:textColor="#FFFFFF"
                     android:textSize="10sp" />
             </LinearLayout>
@@ -133,7 +133,7 @@
                 android:layout_marginEnd="4dp"
                 android:background="@drawable/widget_badge_bg"
                 android:gravity="center"
-                android:text="0"
+                android:text="@string/_0"
                 android:textColor="#FFFFFF"
                 android:textSize="9sp"
                 android:textStyle="bold"
@@ -162,14 +162,14 @@
                 <ImageView
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:contentDescription="Favorites"
+                    android:contentDescription="@string/favorites"
                     android:src="@drawable/ic_widget_favorite" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Favorites"
+                    android:text="@string/favorites"
                     android:textColor="#FFFFFF"
                     android:textSize="10sp" />
             </LinearLayout>
@@ -184,7 +184,7 @@
                 android:layout_marginEnd="4dp"
                 android:background="@drawable/widget_badge_bg"
                 android:gravity="center"
-                android:text="0"
+                android:text="@string/_0"
                 android:textColor="#FFFFFF"
                 android:textSize="9sp"
                 android:textStyle="bold"
@@ -207,14 +207,14 @@
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:contentDescription="Contact"
+                android:contentDescription="@string/contact"
                 android:src="@drawable/ic_widget_contact" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Contact"
+                android:text="@string/contact"
                 android:textColor="#FFFFFF"
                 android:textSize="10sp" />
         </LinearLayout>
